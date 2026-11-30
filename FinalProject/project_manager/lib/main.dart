@@ -1,9 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-// import 'package:project_manager/task.dart';
-// import 'package:project_manager/tag.dart';
-import 'package:project_manager/taskList.dart';
+import 'package:project_manager/home_page.dart';
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -41,116 +38,13 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Color(0xFFFFFFFF)
+          ),
+      ),
       home: const HomePage()
     );
   }
 }
 
-class HomePage extends StatelessWidget
-{
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Row(
-          mainAxisAlignment: .center,
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => const ProjectPage())
-                );
-              },
-              child: Text("Go to project")
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => const ProjectPage())
-                );
-              },
-              child: Text("Go to project 2")
-            ),
-          ],
-        )
-      ),
-    );
-  }
-}
-
-class ProjectPage extends StatefulWidget
-{
-  const ProjectPage({super.key});
-
-  @override
-  State<StatefulWidget> createState() => ProjectPageState();
-}
-
-class ProjectPageState extends State<ProjectPage>
-{
-  TaskList? projectTasks;
-  bool isSetup = false;
-  void taskUpdate()
-  {
-    setState(() {
-      
-    });
-  }
-
-  void addTask()
-  {
-    //projectTasks?._tasks.add();
-  }
-
-  void setup()
-  {
-    isSetup = true;
-    projectTasks = TaskList(updateCallback: taskUpdate);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!isSetup)
-    {
-      setup();
-    }
-    return Scaffold(
-      appBar: AppBar(
-        leading: null, //Replace with something if I want to gain manual control of drawer
-        title: ElevatedButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          child: Text("Back")
-        )
-      ),
-      drawer: Drawer(
-        child: Column(
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                hintText: "Task Name",
-              ),
-            ),
-            TextField(
-              decoration: InputDecoration(
-                hintText: "Task Description",
-              ),
-            ),
-            ElevatedButton(onPressed: addTask, child: Icon(Icons.add)),
-          ],
-        )
-      ),
-      body: Center(
-        child: Padding(
-          padding: EdgeInsetsGeometry.all(16),
-          child: projectTasks,
-        )
-      )
-    );
-  }
-}
