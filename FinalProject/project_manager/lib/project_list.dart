@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:project_manager/project_page.dart';
 
 class Project {
   Project({required this.name, required this.desc, required this.projectid});
@@ -27,7 +28,11 @@ class ProjectList extends StatelessWidget {
               children: [
                 ElevatedButton(
                   onPressed: () async {
-
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => ProjectPage(projectid: project.projectid)
+                      )
+                    );
                   },
                   child: Text("Open"),
                 ),

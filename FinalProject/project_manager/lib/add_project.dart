@@ -21,6 +21,9 @@ class AddProjectState extends State<AddProject> {
       'owner': widget.uid,
       'users': [widget.uid],
     });
+
+    _nameController.clear();
+    _descController.clear();
   }
 
   @override

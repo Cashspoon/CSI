@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:project_manager/task_list.dart';
+import 'package:project_manager/task_stream.dart';
 
 class ProjectPage extends StatefulWidget
 {
-  const ProjectPage({super.key});
+  const ProjectPage({super.key, required this.projectid});
+  final String projectid;
 
   @override
   State<StatefulWidget> createState() => ProjectPageState();
@@ -11,13 +13,6 @@ class ProjectPage extends StatefulWidget
 
 class ProjectPageState extends State<ProjectPage>
 {
-  TaskList? projectTasks;
-
-  void addTask()
-  {
-    //projectTasks?._tasks.add();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,29 +25,30 @@ class ProjectPageState extends State<ProjectPage>
           child: Text("Back")
         )
       ),
-      drawer: Drawer(
-        child: Column(
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                hintText: "Task Name",
-              ),
-            ),
-            TextField(
-              decoration: InputDecoration(
-                hintText: "Task Description",
-              ),
-            ),
-            ElevatedButton(onPressed: addTask, child: Icon(Icons.add)),
-          ],
-        )
-      ),
       body: Center(
         child: Padding(
           padding: EdgeInsetsGeometry.all(16),
-          child: projectTasks,
+          child: TaskStream(projectid: widget.projectid),
         )
       )
     );
   }
 }
+
+// drawer: Drawer(
+//   child: Column(
+//     children: [
+//       TextField(
+//         decoration: InputDecoration(
+//           hintText: "Task Name",
+//         ),
+//       ),
+//       TextField(
+//         decoration: InputDecoration(
+//           hintText: "Task Description",
+//         ),
+//       ),
+//       ElevatedButton(onPressed: addTask, child: Icon(Icons.add)),
+//     ],
+//   )
+// ),
