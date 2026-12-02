@@ -40,7 +40,7 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Color(0xFFFFFFFF)
+          seedColor: Colors.teal
           ),
       ),
       home: const HomePage()

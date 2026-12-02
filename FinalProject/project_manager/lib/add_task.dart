@@ -12,8 +12,16 @@ class AddTask extends StatefulWidget {
 class AddTaskState extends State<AddTask> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _descController = TextEditingController();
+  String? errorMessage;
 
   void _addTask() async {
+    if (_nameController.text == '')
+    {
+      errorMessage = "Name cannot be empty.";
+      return;
+    }
+
+    errorMessage = '';
     FirebaseFirestore.instance
       .collection('projects')
       .doc(widget.projectid)
@@ -34,13 +42,14 @@ class AddTaskState extends State<AddTask> {
         TextField(
           controller: _nameController,
           decoration: InputDecoration(
-            labelText: "Task Name"
+            labelText: "Task Name",
+            errorText: errorMessage,
           ),
         ),
         TextField(
           controller: _descController,
           decoration: InputDecoration(
-            labelText: "Task Description"
+            labelText: "Task Description",
           ),
         ),
         ElevatedButton(

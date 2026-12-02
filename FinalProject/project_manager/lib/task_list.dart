@@ -12,14 +12,19 @@ class TaskList extends StatelessWidget {
     return Column(
       children: [
         ...tasks.map(
-          (task) => ListTile(
-            key: ValueKey(task.taskid),
-            title: Text(task.name),
-            subtitle: Text(task.desc),
-            trailing: Column(
-              children: [
-                ElevatedButton(
-                  onPressed: () {
+          (task) => Card(
+            child: Padding(padding: EdgeInsetsGeometry.fromLTRB(8, 8, 8, 8),
+              child: Column(
+                mainAxisAlignment: .start,
+                children: [
+                  Text(task.name),
+                  Text(task.desc),
+                  // Row(
+                  //   mainAxisAlignment: .center,
+                  //   spacing: 5,
+                  //   children: tags ?? [],
+                  // ),
+                  ElevatedButton(onPressed: () {
                     FirebaseFirestore.instance
                       .collection('projects')
                       .doc(task.projectid)
@@ -27,9 +32,9 @@ class TaskList extends StatelessWidget {
                       .doc(task.taskid)
                       .delete();
                   },
-                  child: Icon(Icons.delete)
-                ),
-              ],
+                  child: Icon(Icons.delete))
+                ],
+              ),
             )
           )
         ),

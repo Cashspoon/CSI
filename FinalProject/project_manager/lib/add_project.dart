@@ -12,9 +12,17 @@ class AddProject extends StatefulWidget {
 class AddProjectState extends State<AddProject> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _descController = TextEditingController();
+  String? errorMessage;
 
   void _addProject() async
   {
+    if (_nameController.text == '')
+    {
+      errorMessage = "Name cannot be empty.";
+      return;
+    }
+
+    errorMessage = "";
     FirebaseFirestore.instance.collection('projects').add({
       'name': _nameController.text,
       'desc': _descController.text,
@@ -36,7 +44,8 @@ class AddProjectState extends State<AddProject> {
           TextField(
             controller: _nameController,
             decoration: InputDecoration(
-              labelText: "Project Name"
+              labelText: "Project Name",
+              errorText: errorMessage,
             ),
           ),
           TextField(

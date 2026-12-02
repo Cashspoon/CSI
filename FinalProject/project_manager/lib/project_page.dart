@@ -18,12 +18,12 @@ class ProjectPageState extends State<ProjectPage>
     return Scaffold(
       appBar: AppBar(
         leading: null, //Replace with something if I want to gain manual control of drawer
-        title: ElevatedButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          child: Text("Back")
-        )
+        // title: ElevatedButton(
+        //   onPressed: () {
+        //     Navigator.of(context).pop();
+        //   },
+        //   child: Text("Back")
+        // )
       ),
       body: Center(
         child: Padding(
