@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:project_manager/project_stream.dart';
 
 class UserAuth extends StatefulWidget
 {
@@ -107,6 +108,10 @@ class UserAuthState extends State<UserAuth>
         return Center(
           child: Column(
             children: [
+              ProjectStream(
+                email: snapshot.data?.email ?? "None",
+                uid: snapshot.data?.uid ?? "NA",
+              ),
               ElevatedButton(
                 onPressed: logout,
                 child: const Text('Logout'),
