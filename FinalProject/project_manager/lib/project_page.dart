@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:project_manager/task_list.dart';
 import 'package:project_manager/task_stream.dart';
 
 class ProjectPage extends StatefulWidget
@@ -16,14 +15,11 @@ class ProjectPageState extends State<ProjectPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.primaryFixedDim,
       appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+        foregroundColor: Theme.of(context).colorScheme.secondary,
         leading: null, //Replace with something if I want to gain manual control of drawer
-        // title: ElevatedButton(
-        //   onPressed: () {
-        //     Navigator.of(context).pop();
-        //   },
-        //   child: Text("Back")
-        // )
       ),
       body: Center(
         child: Padding(
@@ -34,21 +30,3 @@ class ProjectPageState extends State<ProjectPage>
     );
   }
 }
-
-// drawer: Drawer(
-//   child: Column(
-//     children: [
-//       TextField(
-//         decoration: InputDecoration(
-//           hintText: "Task Name",
-//         ),
-//       ),
-//       TextField(
-//         decoration: InputDecoration(
-//           hintText: "Task Description",
-//         ),
-//       ),
-//       ElevatedButton(onPressed: addTask, child: Icon(Icons.add)),
-//     ],
-//   )
-// ),

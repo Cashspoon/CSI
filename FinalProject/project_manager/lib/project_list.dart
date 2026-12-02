@@ -21,12 +21,19 @@ class ProjectList extends StatelessWidget {
       children: [
         ...projects.map(
           (project) => ListTile(
+            minTileHeight: 100,
+            visualDensity: const VisualDensity(vertical: 2),
             key: ValueKey(project.projectid),
             title: Text(project.name),
             subtitle: Text(project.desc),
+            textColor: Theme.of(context).colorScheme.primary,
             trailing: Column(
               children: [
                 ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                    foregroundColor: Theme.of(context).colorScheme.primary,
+                  ),
                   onPressed: () async {
                     Navigator.of(context).push(
                       MaterialPageRoute(
@@ -37,6 +44,10 @@ class ProjectList extends StatelessWidget {
                   child: Text("Open"),
                 ),
                 ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                    foregroundColor: Theme.of(context).colorScheme.primary,
+                  ),
                   onPressed: () async {
                     final snapshot = await FirebaseFirestore.instance.collection('projects').doc(project.projectid).get();
                     final data = snapshot.data() as Map<String, dynamic>;

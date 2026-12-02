@@ -15,6 +15,7 @@ class HomePageState extends State<HomePage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.primaryFixedDim,
       body: Center(
         child: Column(
           mainAxisAlignment: .center,
@@ -26,28 +27,3 @@ class HomePageState extends State<HomePage>
     );
   }
 }
-
-//  Row(
-//   mainAxisAlignment: .center,
-//   children: [  
-//     ElevatedButton(
-//       onPressed: () {
-//         Navigator.of(context).push(
-//           MaterialPageRoute(
-//             builder: (context) => const ProjectPage())
-//         );
-//       },
-//       child: Text("Go to project")
-//     ),
-//     ElevatedButton(
-//       onPressed: () {
-//         Navigator.of(context).push(
-//           MaterialPageRoute(
-//             builder: (context) => const ProjectPage())
-//         );
-//       },
-//       child: Text("Go to project 2")
-//     ),
-//     UserAuth(),
-//   ],
-// ),

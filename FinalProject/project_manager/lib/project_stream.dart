@@ -12,7 +12,37 @@ class ProjectStream extends StatefulWidget {
   State<StatefulWidget> createState() => ProjectStreamState();
 }
 
-class ProjectStreamState extends State<ProjectStream> {
+class ProjectStreamState extends State<ProjectStream> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<Offset> _offsetAnimation;
+
+  @override
+  void initState()
+  {
+    super.initState();
+
+    _controller = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    )..repeat(reverse: true);
+
+    _offsetAnimation = Tween<Offset>(
+      begin: Offset.zero,
+      end: const Offset(0,-2),
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeInOut,
+      )
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return StreamBuilder( //Project list
@@ -24,7 +54,16 @@ class ProjectStreamState extends State<ProjectStream> {
         if (asyncSnapshot.hasData && asyncSnapshot.data != null) {
           return Column(
             children: [
-              Text("My Projects"),
+              SlideTransition(
+                position: _offsetAnimation,
+                child: Text(
+                  "My Projects",
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
               ProjectList(
                 projects: asyncSnapshot.data!.docs.map(
                   (doc) => Project(
@@ -39,7 +78,12 @@ class ProjectStreamState extends State<ProjectStream> {
             ]
           );
         }
-        return Text("No projects found.");
+        return Text(
+          "No projects found.",
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.primary
+          ),
+        );
       }
     );
   }

@@ -24,13 +24,18 @@ class TaskList extends StatelessWidget {
                   //   spacing: 5,
                   //   children: tags ?? [],
                   // ),
-                  ElevatedButton(onPressed: () {
-                    FirebaseFirestore.instance
-                      .collection('projects')
-                      .doc(task.projectid)
-                      .collection('tasks')
-                      .doc(task.taskid)
-                      .delete();
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                      foregroundColor: Theme.of(context).colorScheme.primary,
+                    ),
+                    onPressed: () {
+                      FirebaseFirestore.instance
+                        .collection('projects')
+                        .doc(task.projectid)
+                        .collection('tasks')
+                        .doc(task.taskid)
+                        .delete();
                   },
                   child: Icon(Icons.delete))
                 ],

@@ -25,7 +25,13 @@ class TaskStreamState extends State<TaskStream> {
         if (asyncSnapshot.hasData && asyncSnapshot.data != null) {
           return Column(
             children: [
-              Text("To-Do"),
+              Text(
+                "To-Do",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               TaskList(
                 tasks: asyncSnapshot.data!.docs.map(
                   (doc) => Task(
@@ -37,11 +43,17 @@ class TaskStreamState extends State<TaskStream> {
                 ).toList(), 
                 uid: widget.projectid
               ),
-              AddTask(projectid: widget.projectid)
+              AddTask(projectid: widget.projectid),
+              Image.asset("images/manSquare.jpg"),
             ]
           );
         }
-        return Text("No tasks found.");
+        return Text(
+          "No tasks found.",
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.primary
+          ),
+        );
       }
     );
   }

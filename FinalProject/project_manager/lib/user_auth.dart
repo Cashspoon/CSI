@@ -41,7 +41,6 @@ class UserAuthState extends State<UserAuth>
         );
       }
     } catch (e) {
-      print('Error during ${register ? 'registration' : 'login'}: $e');
       setState(() {
         errorMessage = "Error: ${e.toString()}";
       });
@@ -67,42 +66,61 @@ class UserAuthState extends State<UserAuth>
           return Center(child: Text('Error: ${snapshot.error}'));
         }
         if (!snapshot.hasData) {
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(18.0),
-                child: TextFormField(
-                  controller: emailController,
-                  decoration: InputDecoration(
-                    labelText: 'Email',
-                    errorText: errorMessage,
+          return SizedBox(
+            width: 250,
+            height: 350,
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(18.0),
+                  child: TextFormField(
+                    controller: emailController,
+                    decoration: InputDecoration(
+                      labelText: 'Email',
+                      errorText: errorMessage,
+                    ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(18.0),
-                child: TextFormField(
-                  controller: passwordController,
-                  decoration: InputDecoration(
-                    labelText: 'Password',
-                    errorText:
-                        errorMessage, // Display error message if any
+                Padding(
+                  padding: const EdgeInsets.all(18.0),
+                  child: TextFormField(
+                    controller: passwordController,
+                    decoration: InputDecoration(
+                      labelText: 'Password',
+                      errorText:
+                          errorMessage, // Display error message if any
+                    ),
+                    obscureText: true,
                   ),
-                  obscureText: true,
                 ),
-              ),
-              ElevatedButton(
-                onPressed: isLoading ? null : login,
-                child: Text('Login | $isLoading'),
-              ),
-              ElevatedButton(
-                onPressed: isLoading
-                    ? null
-                    : () => login(register: true),
-                child: Text('Register | $isLoading'),
-              ),
-              Center(child: Text('No user is currently logged in.')),
-            ],
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                    foregroundColor: Theme.of(context).colorScheme.primary,
+                  ),
+                  onPressed: isLoading ? null : login,
+                  child: Text('Login'),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                    foregroundColor: Theme.of(context).colorScheme.primary,
+                  ),
+                  onPressed: isLoading
+                      ? null
+                      : () => login(register: true),
+                  child: Text('Register'),
+                ),
+                Center(
+                  child: Text(
+                    'No user is currently logged in.',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary
+                    ),
+                  )
+                ),
+              ],
+            ),
           );
         }
         return Center(
@@ -113,11 +131,18 @@ class UserAuthState extends State<UserAuth>
                 uid: snapshot.data?.uid ?? "NA",
               ),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                  foregroundColor: Theme.of(context).colorScheme.primary,
+                ),
                 onPressed: logout,
                 child: const Text('Logout'),
               ),
               Text(
                 "Authenticated user: ${snapshot.data?.email ?? 'None'}",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.primary
+                ),
               ),
             ],
           ),

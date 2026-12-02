@@ -16,22 +16,27 @@ class AddProjectState extends State<AddProject> {
 
   void _addProject() async
   {
-    if (_nameController.text == '')
+    if (_nameController.text.isEmpty)
     {
-      errorMessage = "Name cannot be empty.";
-      return;
+      setState(() {
+        errorMessage = "Name cannot be empty.";
+      });
     }
-
-    errorMessage = "";
-    FirebaseFirestore.instance.collection('projects').add({
-      'name': _nameController.text,
-      'desc': _descController.text,
-      'owner': widget.uid,
-      'users': [widget.uid],
-    });
-
-    _nameController.clear();
-    _descController.clear();
+    else
+    {
+      setState(() {
+        errorMessage = null;   
+      });
+      FirebaseFirestore.instance.collection('projects').add({
+        'name': _nameController.text,
+        'desc': _descController.text,
+        'owner': widget.uid,
+        'users': [widget.uid],
+      });
+  
+      _nameController.clear();
+      _descController.clear();
+    }
   }
 
   @override
@@ -54,9 +59,16 @@ class AddProjectState extends State<AddProject> {
               labelText: "Project Description"
             ),
           ),
-          ElevatedButton(
-            onPressed: _addProject,
-            child: Icon(Icons.add)
+          Padding(
+            padding: EdgeInsets.all(10),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                foregroundColor: Theme.of(context).colorScheme.primary,
+              ),
+              onPressed: _addProject,
+              child: Icon(Icons.add)
+            ),
           ),
         ],
       ),
